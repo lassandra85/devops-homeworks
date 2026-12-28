@@ -9,10 +9,10 @@ setup_docker_repo() {
     sudo install -m 0755 -d /etc/apt/keyrings
     DISTRO=$(. /etc/os-release && echo "$ID")
     CODENAME=$(. /etc/os-release && echo "$VERSION_CODENAME")
-    curl -fsSL "https://docker.com{DISTRO}/gpg" | sudo gpg --dearmor --yes -o /etc/apt/keyrings/docker.gpg
+    curl -fsSL "https://download.docker.com/linux/${DISTRO}/gpg" | sudo gpg --dearmor --yes -o /etc/apt/keyrings/docker.gpg
     sudo chmod a+r /etc/apt/keyrings/docker.gpg
     echo \
-      "deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/docker.gpg] https://docker.com{DISTRO} \
+      "deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/docker.gpg] https://download.docker.com/linux/${DISTRO} \
       ${CODENAME} stable" | \
       sudo tee /etc/apt/sources.list.d/docker.list > /dev/null
     sudo apt-get update -y
