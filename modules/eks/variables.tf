@@ -16,5 +16,5 @@ variable "subnet_ids" {
 variable "instance_type" {
   description = "Тип інстансу EC2 для робочих нод"
   type        = string
-  default     = "t3.micro"
+  default     = "t3.medium"
 }

@@ -7,3 +7,8 @@ output "cluster_endpoint" {
   description = "Endpoint для підключення kubectl"
   value       = aws_eks_cluster.main.endpoint
 }
+
+output "cluster_ca_certificate" {
+  description = "Кореневий сертифікат кластера EKS"
+  value       = aws_eks_cluster.main.certificate_authority[0].data
+}

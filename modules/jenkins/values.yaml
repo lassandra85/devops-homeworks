@@ -1,0 +1,24 @@
+controller:
+  serviceType: LoadBalancer
+  servicePort: 8080
+  resources:
+    requests:
+      cpu: "250m"
+      memory: "512Mi"
+    limits:
+      cpu: "500m"
+      memory: "1024Mi"
+  installPlugins:
+    - kubernetes:4203.v1a_f774d730e1
+    - workflow-aggregator:596.v8c21c963d92d
+    - git:5.2.1
+    - configuration-as-code:1775.v810dc950b_514
+    - credentials-binding:657.v2b_19db_7d6e6d
+
+persistence:
+  enabled: true
+  size: 8Gi
+
+rbac:
+  create: true
+  readSecrets: true

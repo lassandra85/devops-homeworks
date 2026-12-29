@@ -1,0 +1,4 @@
+repoUrl: ""
+targetRevision: "lesson-8-9"
+appPath: "charts/django-app"
+destinationNamespace: "default"
