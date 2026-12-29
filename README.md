@@ -1,4 +1,4 @@
-# Фінальний проєкт CI/CD & GitOps: Terraform + EKS + ECR + Jenkins + Helm + Argo CD
+# Домашнє завдання до теми «Вивчення Argo CD + CD»
 
 ## Архітектура та схема CI/CD конвеєра
 
