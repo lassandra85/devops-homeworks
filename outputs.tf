@@ -27,3 +27,18 @@ output "argocd_initial_password_command" {
   description = "Команда отримання пароля Argo CD"
   value       = module.argo_cd.argocd_initial_password_command
 }
+
+output "db_endpoint" {
+  description = "Адреса підключення до бази даних RDS або Aurora"
+  value       = module.rds.db_endpoint
+}
+
+output "db_port" {
+  description = "Порт бази даних"
+  value       = module.rds.db_port
+}
+
+output "db_security_group_id" {
+  description = "ID Security Group для БД"
+  value       = module.rds.db_security_group_id
+}

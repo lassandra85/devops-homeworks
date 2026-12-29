@@ -78,3 +78,19 @@ module "argo_cd" {
   target_revision = "lesson-8-9"
   depends_on      = [module.eks]
 }
+
+module "rds" {
+  source                 = "./modules/rds"
+  name                   = "lesson-db"
+  use_aurora             = false
+  vpc_id                 = module.vpc.vpc_id
+  subnet_ids             = module.vpc.private_subnet_ids
+  engine                 = "postgres"
+  engine_version         = "15.4"
+  parameter_group_family = "postgres15"
+  instance_class         = "db.t3.micro"
+  multi_az               = false
+  db_name                = "mydatabase"
+  username               = "myuser"
+  password               = "ChangeMeStrongPass123!"
+}
