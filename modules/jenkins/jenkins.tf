@@ -1,6 +1,27 @@
+resource "kubernetes_storage_class" "ebs_sc" {
+  metadata {
+    name = "ebs-sc"
+    annotations = {
+      "storageclass.kubernetes.io/is-default-class" = "true"
+    }
+  }
+  storage_provisioner = "ebs.csi.aws.com"
+  volume_binding_mode = "WaitForFirstConsumer"
+}
+
 resource "kubernetes_namespace" "jenkins" {
   metadata {
     name = var.namespace
+  }
+}
+
+resource "kubernetes_service_account" "jenkins_agent" {
+  metadata {
+    name      = "jenkins-agent"
+    namespace = kubernetes_namespace.jenkins.metadata[0].name
+    annotations = {
+      "eks.amazonaws.com/role-arn" = var.kaniko_role_arn
+    }
   }
 }
 
@@ -12,7 +33,7 @@ resource "helm_release" "jenkins" {
   namespace  = kubernetes_namespace.jenkins.metadata[0].name
 
   values = [
-    file("${path.module}/values.yaml")
+    replace(file("${path.module}/values.yaml"), "$${GITHUB_REPO_URL}", var.github_repo_url)
   ]
 
   set {
@@ -25,5 +46,9 @@ resource "helm_release" "jenkins" {
     value = var.admin_password
   }
 
-  depends_on = [kubernetes_namespace.jenkins]
+  depends_on = [
+    kubernetes_namespace.jenkins,
+    kubernetes_storage_class.ebs_sc,
+    kubernetes_service_account.jenkins_agent
+  ]
 }

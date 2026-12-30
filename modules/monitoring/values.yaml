@@ -1,0 +1,22 @@
+grafana:
+  fullnameOverride: "grafana"
+  service:
+    type: ClusterIP
+    port: 80
+  resources:
+    requests:
+      cpu: "100m"
+      memory: "256Mi"
+    limits:
+      cpu: "250m"
+      memory: "512Mi"
+
+prometheus:
+  prometheusSpec:
+    resources:
+      requests:
+        cpu: "150m"
+        memory: "512Mi"
+      limits:
+        cpu: "300m"
+        memory: "1024Mi"

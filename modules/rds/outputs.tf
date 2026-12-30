@@ -17,3 +17,8 @@ output "db_subnet_group_name" {
   description = "Назва створеної DB Subnet Group"
   value       = aws_db_subnet_group.this.name
 }
+
+output "db_name" {
+  description = "Назва створеної бази даних"
+  value       = var.db_name
+}

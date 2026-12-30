@@ -45,8 +45,9 @@ resource "aws_db_parameter_group" "rds" {
   family = var.parameter_group_family
 
   parameter {
-    name  = "max_connections"
-    value = var.max_connections
+    name         = "max_connections"
+    apply_method = "pending-reboot"
+    value        = var.max_connections
   }
 
   parameter {
@@ -67,8 +68,9 @@ resource "aws_rds_cluster_parameter_group" "aurora" {
   family = var.parameter_group_family
 
   parameter {
-    name  = "max_connections"
-    value = var.max_connections
+    name         = "max_connections"
+    apply_method = "pending-reboot"
+    value        = var.max_connections
   }
 
   parameter {

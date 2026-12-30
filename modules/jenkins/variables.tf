@@ -17,8 +17,17 @@ variable "admin_user" {
 }
 
 variable "admin_password" {
-  description = "Пароль адміністратора Jenkins"
+  description = "Пароль адміністратора Jenkins (передається через TF_VAR_admin_password)"
   type        = string
   sensitive   = true
-  default     = "Admin12345!"
+}
+
+variable "kaniko_role_arn" {
+  description = "ARN IAM-ролі для агента Kaniko (IRSA)"
+  type        = string
+}
+
+variable "github_repo_url" {
+  description = "URL репозиторію GitHub для створення Pipeline Job через JCasC"
+  type        = string
 }

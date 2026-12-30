@@ -1,5 +1,5 @@
 controller:
-  serviceType: LoadBalancer
+  serviceType: ClusterIP
   servicePort: 8080
   resources:
     requests:
@@ -14,9 +14,31 @@ controller:
     - git:5.2.1
     - configuration-as-code:1775.v810dc950b_514
     - credentials-binding:657.v2b_19db_7d6e6d
+  JCasC:
+    defaultConfig: true
+    configScripts:
+      pipeline-job: |
+        jobs:
+          - script: >
+              pipelineJob('django-cicd-pipeline') {
+                definition {
+                  cpsScm {
+                    scm {
+                      git {
+                        remote {
+                          url('${GITHUB_REPO_URL}')
+                        }
+                        branch('*/final-project')
+                      }
+                    }
+                    scriptPath('Django/Jenkinsfile')
+                  }
+                }
+              }
 
 persistence:
   enabled: true
+  storageClass: "ebs-sc"
   size: 8Gi
 
 rbac:
